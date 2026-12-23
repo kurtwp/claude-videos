@@ -1,0 +1,9 @@
+# Raw footage stays off GitHub
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.wav
+*.psd
+.DS_Store
+Thumbs.db
