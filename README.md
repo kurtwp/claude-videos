@@ -9,6 +9,16 @@ Scam texts. Dead Wi-Fi. A shelf of 208 CDs. If you're 50-something, 60-something
 <b><a href="https://www.youtube.com/@kurtpasewaldt?sub_confirmation=1">Subscribe on YouTube</a></b> &nbsp;·&nbsp; <b><a href="#-try-one-right-now">Try one right now</a></b> &nbsp;·&nbsp; <b><a href="#-find-your-video">Find your video</a></b>
 </p>
 
+## 🎟️ Now playing
+
+<p align="center">
+  <a href="https://youtu.be/qT7Fc8RAW0M"><img src="website-makeover/img/thumbnail.jpg" width="720" alt="Watch on YouTube: I Gave My Website an AI Makeover (No Coding by Me)"></a>
+</p>
+
+<p align="center"><b><a href="https://youtu.be/qT7Fc8RAW0M">I Gave My Website an AI Makeover (No Coding by Me)</a></b><br>
+My old site read like a resume. I told Claude what I wanted in plain English, and it did the coding. Four minutes, a before-and-after reveal, and three tips if you want to try it.<br>
+<a href="website-makeover/">Get the prompts →</a></p>
+
 ## 🎬 The feature films
 
 Click a picture to open its page, with the prompts to copy.
@@ -17,7 +27,7 @@ Click a picture to open its page, with the prompts to copy.
   <a href="everyday-things/"><img src="assets/soon/everyday-things.svg" width="49%" alt="Coming soon: 5 Everyday Things I Didn't Know AI Could Do"></a>
   <a href="scam-check/"><img src="assets/soon/scam-check.svg" width="49%" alt="Coming soon: Is This a Scam? Let AI Check"></a>
   <a href="cd-lp-catalog/"><img src="assets/soon/cd-lp-catalog.svg" width="49%" alt="Coming soon: I Let AI Catalog My Entire CD and Record Collection"></a>
-  <a href="website-makeover/"><img src="assets/soon/website-makeover.svg" width="49%" alt="Coming soon: AI Gave My Website a Makeover in One Evening"></a>
+  <a href="website-makeover/"><img src="assets/now/website-makeover.svg" width="49%" alt="Now playing: I Gave My Website an AI Makeover (No Coding by Me)"></a>
 </p>
 
 ## 📀 The box set: build a home movie server
@@ -71,7 +81,7 @@ to review the claim again. Keep it under one page.
 | "What would I even use AI for?" | [5 Everyday Things I Didn't Know AI Could Do](everyday-things/) | Coming&nbsp;soon |
 | "Is my package *really* on hold?" | [Is This a Scam? Let AI Check](scam-check/) | Coming&nbsp;soon |
 | "I have no idea what's on that shelf." | [I Let AI Catalog My Entire CD and Record Collection](cd-lp-catalog/) | Coming&nbsp;soon |
-| "My website looks like 2009." | [AI Gave My Website a Makeover in One Evening](website-makeover/) | Coming&nbsp;soon |
+| "My website looks like 2009." | [I Gave My Website an AI Makeover (No Coding by Me)](website-makeover/) | **[▶&nbsp;Now&nbsp;playing](https://youtu.be/qT7Fc8RAW0M)** |
 | "Do we already own that movie?" | [Home Movie Server, part 1: The Catalog](dvd-series/1-catalog/) | Coming&nbsp;soon |
 | "Where do I put all these files?" | [Part 2: The NAS, on Windows 11](dvd-series/2-nas-windows/) | Coming&nbsp;soon |
 | "Nothing is named right." | [Part 3: The Big Sort, on Ubuntu Desktop](dvd-series/3-ubuntu-desktop/) | Coming&nbsp;soon |
