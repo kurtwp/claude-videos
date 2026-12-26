@@ -34,4 +34,4 @@ Sample scam messages to practice on will be added with the video.
 
 ---
 
-[⬅ All videos](../) · [Next: The CD and record collection ➡](../cd-lp-catalog/)
+[⬅ All videos](../) · [Next: The CD collection ➡](../cd-catalog-and-rip/)

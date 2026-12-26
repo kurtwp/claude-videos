@@ -26,7 +26,7 @@ Click a picture to open its page, with the prompts to copy.
 <p align="center">
   <a href="everyday-things/"><img src="assets/soon/everyday-things.svg" width="49%" alt="Coming soon: 5 Everyday Things I Didn't Know AI Could Do"></a>
   <a href="scam-check/"><img src="assets/soon/scam-check.svg" width="49%" alt="Coming soon: Is This a Scam? Let AI Check"></a>
-  <a href="cd-lp-catalog/"><img src="assets/soon/cd-lp-catalog.svg" width="49%" alt="Coming soon: I Let AI Catalog My Entire CD and Record Collection"></a>
+  <a href="cd-catalog-and-rip/"><img src="assets/soon/cd-catalog-and-rip.svg" width="49%" alt="Coming soon: I Let AI Catalog and Rip My CD Collection on Ubuntu Server"></a>
   <a href="website-makeover/"><img src="assets/now/website-makeover.svg" width="49%" alt="Now playing: I Gave My Website an AI Makeover (No Coding by Me)"></a>
 </p>
 
@@ -80,7 +80,7 @@ to review the claim again. Keep it under one page.
 |---|---|---|
 | "What would I even use AI for?" | [5 Everyday Things I Didn't Know AI Could Do](everyday-things/) | Coming&nbsp;soon |
 | "Is my package *really* on hold?" | [Is This a Scam? Let AI Check](scam-check/) | Coming&nbsp;soon |
-| "I have no idea what's on that shelf." | [I Let AI Catalog My Entire CD and Record Collection](cd-lp-catalog/) | Coming&nbsp;soon |
+| "I have no idea what's on that shelf." | [I Let AI Catalog and Rip My CD Collection on Ubuntu Server](cd-catalog-and-rip/) | Coming&nbsp;soon |
 | "My website looks like 2009." | [I Gave My Website an AI Makeover (No Coding by Me)](website-makeover/) | **[▶&nbsp;Now&nbsp;playing](https://youtu.be/qT7Fc8RAW0M)** |
 | "Do we already own that movie?" | [Home Movie Server, part 1: The Catalog](dvd-series/1-catalog/) | Coming&nbsp;soon |
 | "Where do I put all these files?" | [Part 2: The NAS, on Windows 11](dvd-series/2-nas-windows/) | Coming&nbsp;soon |
