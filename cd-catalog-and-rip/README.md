@@ -126,10 +126,18 @@ automatically. Explain each step in plain English for someone new to Linux.
 
 **Check off what's done**
 
+Claude can't see your server from a chat, so first list the albums you've ripped:
+
+```bash
+ls -d /mnt/nas/music/*/*/
+```
+
+Then attach `cd_collection.csv` and paste that list under this prompt:
+
 ```text
-Compare my cd_collection.csv with the album folders in /mnt/nas/music. Put
-Yes in the Ripped column for each CD that's done, and list the keepers I
-still have to rip.
+Compare my cd_collection.csv with this list of album folders I've ripped.
+Put Yes in the Ripped column for each CD that's done, give me the updated
+CSV file, and list the keepers I still have to rip. Here is the list:
 ```
 
 > [!TIP]
