@@ -17,41 +17,61 @@
 - Ripping the keepers to a home server running Ubuntu Server 26.04
 - Getting the rest ready to sell
 
-## 📋 Copy the prompts
+## 📋 Catalog your CDs first
 
-**Start the catalog**
+Do this before you rip anything. Use these prompts in order, in one chat with [Claude](https://claude.ai). The rip script reads the finished file to pick the right release of each CD.
+
+**1. Start the catalog**
+
+Attach photos of the back covers, a few CDs per photo.
 
 ```text
-These are the backs of some of my CDs. Start a spreadsheet called
-cd_collection.csv with these columns: Artist, Album, Label, Catalog #,
-Barcode and Year. Tell me about anything you can't read.
+These photos show the backs of my music CDs. Make a CSV file called
+cd_collection.csv. The first row must be exactly these column names: Artist,
+Album, Year, Label, Catalog #, Barcode, Discs, Notes. Use one row per album.
+Copy the catalog number and barcode exactly as printed. If you can't read
+something, leave it blank and say so in Notes. Don't guess.
 ```
 
-**Get the fun stats**
+**2. Add the next batch**
+
+Attach more photos, and repeat until you're done.
+
+```text
+Here are more CDs. Add them to cd_collection.csv with the same columns and
+keep every row already there. Tell me how many you added, the new total, and
+any that look like duplicates.
+```
+
+**3. Check it**
+
+```text
+Check cd_collection.csv before I start ripping. List every CD with a missing
+or doubtful catalog number, barcode or year, and tell me which photo to
+retake for each one. Don't fill in anything from memory.
+```
+
+**4. Choose what to rip**
+
+```text
+Add two columns to the end of cd_collection.csv: Keep and Ripped. Ask me
+which CDs I'm keeping, a few at a time, and fill in Keep with Yes or No.
+Leave Ripped blank. Don't rename the other columns. Then give me the
+finished CSV file to download, and a list of the keepers sorted by artist so
+I can stack them in order.
+```
+
+Copy the finished `cd_collection.csv` to your server, into the same folder as the rip script.
+
+**Just for fun: get the stats**
 
 ```text
 Looking at my cd_collection.csv, what decade do I own the most of, which
 year, which artist shows up most, and do I have any duplicates?
 ```
 
-**Understand the ripping**
-
-```text
-I want to rip my music CDs on Ubuntu Server 26.04 with no desktop. I have a
-USB CD drive. Show me how to use cyanrip to save FLAC files in Artist/Album
-folders on my NAS share at /mnt/nas/music, with album info looked up
-automatically. Explain each step in plain English for someone new to Linux.
-```
-
-**Check off what's done**
-
-```text
-Compare my cd_collection.csv with the album folders in /mnt/nas/music and
-add a Ripped column marking which ones are done.
-```
-
 > [!TIP]
-> If a command gives you an error, paste the error into Claude and ask what happened and what to type next.
+> If you open the file in a spreadsheet program, set the Barcode column to Text first. Otherwise a barcode can turn into something like `7.50E+10`, and the rip script can't match it.
 
 > [!CAUTION]
 > Never paste in passwords, account numbers or your Social Security number. And double-check anything important, especially health and money. AI can be wrong.
@@ -93,9 +113,31 @@ It remembers the folder, so for the next CD you only type `bash rip_cd.sh`. You 
         └── cover.jpg
 ```
 
+### Prompts for the ripping
+
+**Understand the ripping**
+
+```text
+I want to rip my music CDs on Ubuntu Server 26.04 with no desktop. I have a
+USB CD drive. Show me how to use cyanrip to save FLAC files in Artist/Album
+folders on my NAS share at /mnt/nas/music, with album info looked up
+automatically. Explain each step in plain English for someone new to Linux.
+```
+
+**Check off what's done**
+
+```text
+Compare my cd_collection.csv with the album folders in /mnt/nas/music. Put
+Yes in the Ripped column for each CD that's done, and list the keepers I
+still have to rip.
+```
+
+> [!TIP]
+> If a command gives you an error, paste the error into Claude and ask what happened and what to type next.
+
 ### Good to know
 
-- **Your catalog helps.** The same CD often has several releases. Put `cd_collection.csv` in the same folder as the script, and it uses the Catalog # and Barcode columns to pick the one you own.
+- **Your catalog helps.** The same CD often has several releases. With `cd_collection.csv` in the same folder, the script uses the Catalog # and Barcode columns to pick the one you own.
 - **Already ripped?** It skips a CD you've done before. Add `--force` to rip it again.
 - **Not found online?** The CD is still ripped, but without names.
 - **Your drive's offset.** Every CD drive starts reading slightly early or late. The script knows my LG GP65NS78 (offset `6`) and uses `0` for any other drive, which still works. To set yours, run `cat /sys/block/sr0/device/model`, look the model up in the [AccurateRip drive list](http://www.accuraterip.com/driveoffsets.htm), and add the number, for example `--offset 6`.
