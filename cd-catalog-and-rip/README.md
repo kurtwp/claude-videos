@@ -76,6 +76,39 @@ year, which artist shows up most, and do I have any duplicates?
 > [!CAUTION]
 > Never paste in passwords, account numbers or your Social Security number. And double-check anything important, especially health and money. AI can be wrong.
 
+## 🔌 Check that your server sees the drive
+
+Plug in the USB CD or DVD drive, then run these on the server:
+
+```bash
+lsusb
+lsblk -o NAME,TYPE,VENDOR,MODEL,TRAN
+ls -l /dev/sr*
+```
+
+You're set if `lsblk` shows a line that starts with `sr0` and says `rom`, with your drive's brand and model. `lsusb` only tells you that something is plugged in.
+
+**Check that your account can use it**
+
+```bash
+groups
+```
+
+If `cdrom` isn't in the list, add yourself, then log out and back in:
+
+```bash
+sudo usermod -aG cdrom $USER
+```
+
+**No `sr0`?** Unplug the drive, plug it back in, and look at the latest system messages:
+
+```bash
+sudo dmesg | tail -n 30
+```
+
+> [!TIP]
+> Not sure what the messages mean? Paste them into Claude and ask what happened and what to try next.
+
 ## ⌨️ Rip a CD with one command
 
 This is my rip script, which Claude helped me write. It finds the drive, looks up the album, downloads the cover, names the files, checks them and ejects the CD. It's for Ubuntu 26.04.
@@ -177,7 +210,7 @@ When it's done, check that no song file is still 0 bytes. The script does that c
 
 | Problem | What to do |
 |---|---|
-| It can't find the drive | Check the USB cable, then run `lsblk` and look for `sr0` |
+| It can't find the drive | Check the USB cable, then [check that your server sees the drive](#-check-that-your-server-sees-the-drive) |
 | No permission to use `/dev/sr0` | Run `sudo usermod -aG cdrom $USER`, then log out and back in |
 | It can't read the CD | Check that it's a music CD and the tray is closed |
 | Read errors, or "the rip did not finish" | Clean the CD and run it again. If it says the CD is already ripped, add `--force` |
