@@ -134,7 +134,7 @@ Change `/mnt/nas/music` to your own music folder.
 bash rip_cd.sh /mnt/nas/music
 ```
 
-It remembers the folder, so for the next CD you only type `bash rip_cd.sh`. You end up with this:
+It remembers the folder, so for the next CD you only type `bash rip_cd.sh`. If the drive or the CD is missing, it tells you what to fix and waits for you to press Enter. You end up with this:
 
 ```text
 /mnt/nas/music/
@@ -210,9 +210,9 @@ When it's done, check that no song file is still 0 bytes. The script does that c
 
 | Problem | What to do |
 |---|---|
-| It can't find the drive | Check the USB cable, then [check that your server sees the drive](#-check-that-your-server-sees-the-drive) |
+| It can't find the drive | Plug in the drive and press Enter. Still not found? [Check that your server sees the drive](#-check-that-your-server-sees-the-drive) |
 | No permission to use `/dev/sr0` | Run `sudo usermod -aG cdrom $USER`, then log out and back in |
-| It can't read the CD | Check that it's a music CD and the tray is closed |
+| It can't read the CD | Check that it's a clean music CD, close the tray and press Enter |
 | Read errors, or "the rip did not finish" | Clean the CD and run it again. If it says the CD is already ripped, add `--force` |
 | "MusicBrainz is busy" | Wait. The script tries again by itself |
 | "Your saved folder is missing" | Connect the NAS or USB drive, or type another folder |
