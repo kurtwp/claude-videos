@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Rip the music CD in the drive to FLAC without asking any questions.
+# Rip the music CD in the drive to FLAC with no questions about the CD.
+# It only asks for help when the drive or the CD is missing.
 # Does the same as rip_cd.py, for computers without Python.
 #
 #   bash rip_cd.sh                    saves to ~/Music/CDs
@@ -33,11 +34,22 @@ stop() {
     exit 1
 }
 
+# Wait for the user to fix a problem, or stop if nobody can answer.
+ask_to_fix() {
+    local problem=$1 action=$2
+    [[ -t 0 ]] || stop "$problem
+$action and run this again."
+    printf '\n%s\n%s and press Enter to try again (Ctrl+C to quit): ' "${problem^}" "$action"
+    read -r || stop "cancelled. Nothing was saved."
+    sleep 3   # a drive that was just plugged in needs a moment
+}
+
 usage() {
     cat <<USAGE
 usage: bash rip_cd.sh [options] [folder]
 
-Rip the music CD in the drive to FLAC. Asks no questions.
+Rip the music CD in the drive to FLAC. Only asks for help when the drive
+or the CD is missing.
 
   folder            where to save the music; remembered for next time
                     (at first: $DEFAULT_FOLDER)
@@ -80,9 +92,22 @@ find_drive() {
     printf '%s' "$first"
 }
 
-# Set disc_id and tracks from the CD.
+# Wait for a readable CD.
+load_disc() {
+    echo "Reading the CD..."
+    until read_disc; do
+        local problem="the CD could not be read, or there is no CD in the drive.
+This is what cyanrip said:
+$output"
+        [[ -b $device ]] || stop "$problem"
+        ask_to_fix "$problem" "Put a music CD in, close the tray"
+        echo "Reading the CD..."
+    done
+}
+
+# Set disc_id and tracks from the CD, and output to what cyanrip printed.
 read_disc() {
-    local output="" attempt
+    local attempt
     for attempt in 1 2 3 4 5; do   # a CD that was just put in needs a moment
         ((attempt == 1)) || sleep 3
         output=$(cyanrip -d "$device" -s "$offset" -I -N -A -U -l 1 2>&1 </dev/null)
@@ -91,9 +116,8 @@ read_disc() {
         [[ -z $disc_id || -z $tracks ]] || return 0
         [[ -b $device ]] || break
     done
-    stop "the CD could not be read. Check that a music CD is in the drive and the tray is closed.
-This is what cyanrip said:
-$(tail -n 15 <<<"$output")"
+    output=$(tail -n 15 <<<"$output")
+    return 1
 }
 
 # ------------------------------------------------------- the music folder
@@ -365,9 +389,12 @@ else
     done
 fi
 
-device=${device:-$(find_drive)}
-[[ -n $device ]] || stop "no CD drive found. Check that the USB cable is plugged in."
-[[ -e $device ]] || stop "can't find the drive $device."
+until device=${device:-$(find_drive)} && [[ -n $device ]]; do
+    ask_to_fix "no CD drive found." "Plug in the drive"
+done
+until [[ -e $device ]]; do
+    ask_to_fix "can't find the drive $device." "Plug in the drive"
+done
 [[ -r $device ]] || stop "no permission to use $device. Run: sudo usermod -aG cdrom \$USER
 Then log out and back in."
 device=$(realpath -s -- "$device")
@@ -387,7 +414,7 @@ free=$(df -Pk -- "$folder" | awk 'NR == 2 { print $4 }')
 ((${free:-0} >= MIN_FREE_KB)) ||
     stop "only $((${free:-0} / 1000)) MB is free there. A CD needs up to 1.5 GB while ripping."
 
-read_disc
+load_disc
 
 errors=0
 existing=""

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Rip the music CD in the drive to FLAC without asking any questions.
+"""Rip the music CD in the drive to FLAC with no questions about the CD.
+
+It only asks for help when the drive or the CD is missing.
 
     python3 rip_cd.py                     saves to ~/Music/CDs
     python3 rip_cd.py /mnt/nas/music      saves to another folder, and
@@ -47,6 +49,18 @@ def stop(message):
     sys.exit(f"\nSTOPPED: {message}")
 
 
+def ask_to_fix(problem, action):
+    """Wait for the user to fix a problem, or stop if nobody can answer."""
+    if not sys.stdin.isatty():
+        stop(f"{problem}\n{action} and run this again.")
+    print(f"\n{problem[0].upper()}{problem[1:]}")
+    try:
+        input(f"{action} and press Enter to try again (Ctrl+C to quit): ")
+    except EOFError:
+        stop("cancelled. Nothing was saved.")
+    time.sleep(3)  # a drive that was just plugged in needs a moment
+
+
 # --------------------------------------------------------- the music folder
 
 def choose_folder(typed):
@@ -89,9 +103,8 @@ def known_offset(model):
 
 
 def find_drive():
-    drives = [f"/dev/{p.name}" for p in sorted(Path("/sys/block").glob("sr*"))]
-    if not drives:
-        stop("no CD drive found. Check that the USB cable is plugged in.")
+    while not (drives := [f"/dev/{p.name}" for p in sorted(Path("/sys/block").glob("sr*"))]):
+        ask_to_fix("no CD drive found.", "Plug in the drive")
     # With several drives, prefer one whose offset is known.
     return next((d for d in drives if known_offset(drive_model(d)) is not None), drives[0])
 
@@ -105,13 +118,13 @@ def drive_ioctl(device, request):
 
 
 def is_real_drive(device):
-    try:
-        return stat.S_ISBLK(os.stat(device).st_mode)
-    except OSError:
-        stop(f"can't find the drive {device}.")
+    while not os.path.exists(device):
+        ask_to_fix(f"can't find the drive {device}.", "Plug in the drive")
+    return stat.S_ISBLK(os.stat(device).st_mode)
 
 
-def wait_for_disc(device):
+def disc_problem(device):
+    """Return (problem, what to do about it), or None once a disc is ready."""
     for _ in range(30):
         try:
             status = drive_ioctl(device, CDROM_DRIVE_STATUS)
@@ -121,26 +134,40 @@ def wait_for_disc(device):
         except OSError as error:
             stop(f"can't use the drive {device}: {error}")
         if status == CDS_TRAY_OPEN:
-            stop("the drive tray is open. Put a CD in, close it and run this again.")
+            return "the drive tray is open.", "Put a CD in, close the tray"
         if status == CDS_NO_DISC:
-            stop("there is no CD in the drive.")
+            return "there is no CD in the drive.", "Put a CD in, close the tray"
         if status != CDS_DRIVE_NOT_READY:
-            return
+            return None
         time.sleep(2)
-    stop("the drive did not become ready. Take the CD out and try again.")
+    return "the drive did not become ready.", "Take the CD out, put it back in"
+
+
+def load_disc(device, offset, real_drive):
+    """Wait for a readable CD. Return its MusicBrainz ID and number of tracks."""
+    while True:
+        problem = disc_problem(device) if real_drive else None
+        if not problem:
+            disc, output = read_disc(device, offset)
+            if disc:
+                return disc
+            message = f"the CD could not be read. This is what cyanrip said:\n{output[-1500:]}"
+            if not real_drive:
+                stop(message)
+            problem = message, "Check that it is a music CD and is clean, put it back in"
+        ask_to_fix(*problem)
 
 
 def read_disc(device, offset):
-    """Return the disc's MusicBrainz ID and its number of tracks."""
+    """Return ((disc ID, number of tracks) or None, what cyanrip printed)."""
     result = subprocess.run(
         ["cyanrip", "-d", device, "-s", str(offset), "-I", "-N", "-A", "-U", "-l", "1"],
         stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         text=True, errors="replace")
     disc_id = re.search(r"^DiscID:\s+(\S+)", result.stdout, re.M)
     tracks = re.search(r"^Disc tracks:\s+(\d+)", result.stdout, re.M)
-    if not disc_id or not tracks:
-        stop("the CD could not be read. This is what cyanrip said:\n" + result.stdout[-1500:])
-    return disc_id[1], int(tracks[1])
+    disc = (disc_id[1], int(tracks[1])) if disc_id and tracks else None
+    return disc, result.stdout.rstrip()
 
 
 # ---------------------------------------------------- choosing the release
@@ -333,7 +360,8 @@ def report(target, log, release):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Rip the music CD in the drive to FLAC. Asks no questions.")
+        description="Rip the music CD in the drive to FLAC. "
+                    "Only asks for help when the drive or the CD is missing.")
     parser.add_argument("folder", nargs="?",
                         help=f"where to save the music; remembered for next time "
                              f"(at first: {DEFAULT_FOLDER})")
@@ -368,9 +396,7 @@ def main():
     if free < MIN_FREE_BYTES:
         stop(f"only {free / 1e9:.1f} GB is free there. A CD needs up to 1.5 GB while ripping.")
 
-    if real_drive:
-        wait_for_disc(device)
-    disc_id, tracks = read_disc(device, offset)
+    disc_id, tracks = load_disc(device, offset, real_drive)
 
     errors = 0
     done = None if args.force else existing_rip(folder, disc_id)
