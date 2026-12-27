@@ -78,6 +78,18 @@ year, which artist shows up most, and do I have any duplicates?
 
 ## 🔌 Check that your server sees the drive
 
+**The rip script does this for you.** Every time you run it, it checks that:
+
+- the drive is plugged in
+- your account is allowed to use it
+- there's a CD in it that can be read
+
+If the drive or the CD is the problem, it tells you what to fix and waits for you to press Enter. If your account isn't allowed to use the drive, it stops and shows you the command to run.
+
+So you can skip ahead to [ripping a CD](#%EF%B8%8F-rip-a-cd-with-one-command). Use the commands below only if the script can't find your drive, or if you want to check a new drive yourself.
+
+**Check by hand**
+
 Plug in the USB CD or DVD drive, then run these on the server:
 
 ```bash
@@ -111,7 +123,7 @@ sudo dmesg | tail -n 30
 
 ## ⌨️ Rip a CD with one command
 
-This is my rip script, which Claude helped me write. It finds the drive, looks up the album, downloads the cover, names the files, checks them and ejects the CD. It's for Ubuntu 26.04.
+This is my rip script, which Claude helped me write. It finds and checks the drive, looks up the album, downloads the cover, names the files, checks them and ejects the CD. It's for Ubuntu 26.04.
 
 **1. Install the programs it uses**
 
