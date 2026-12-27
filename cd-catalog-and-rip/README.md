@@ -6,7 +6,7 @@
 
 **Status:** Coming soon. [Subscribe](https://www.youtube.com/@kurtpasewaldt?sub_confirmation=1) to catch the premiere.
 
-Over 200 CDs, a phone camera and two evenings to catalog them. Then the keepers go onto my home server, so I can play them on any device in the house. What's the whole pile worth? You'll have to watch.
+Over 200 CDs, a phone camera and one afternoon to catalog them. Then the keepers go onto my home server, so I can play them on any device in the house. What's the whole pile worth? You'll have to watch.
 
 ## 👀 What you'll see
 
