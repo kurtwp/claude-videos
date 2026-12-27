@@ -5,7 +5,7 @@
 <h3 align="center">I hand an AI the jobs nobody wants to do, and film what happens.</h3>
 
 <p align="center">
-Scam texts. Dead Wi-Fi. A shelf of 208 CDs. If you're 50-something, 60-something or just curious, you're in the right theater.<br>
+Scam texts. Dead Wi-Fi. A shelf of over 200 CDs. If you're 50-something, 60-something or just curious, you're in the right theater.<br>
 <b><a href="https://www.youtube.com/@kurtpasewaldt?sub_confirmation=1">Subscribe on YouTube</a></b> &nbsp;·&nbsp; <b><a href="#-try-one-right-now">Try one right now</a></b> &nbsp;·&nbsp; <b><a href="#-find-your-video">Find your video</a></b>
 </p>
 
