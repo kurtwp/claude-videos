@@ -78,6 +78,8 @@ year, which artist shows up most, and do I have any duplicates?
 
 ## 🔌 Check that your server sees the drive
 
+**Need a drive?** I use the [LG GP65NS78 on Amazon](https://www.amazon.com/dp/B0GL1M9C4B?th=1), a USB drive that reads CDs and DVDs. Other USB CD drives should work too.
+
 **The rip script does this for you.** Every time you run it, it checks that:
 
 - the drive is plugged in
@@ -206,7 +208,7 @@ CSV file, and list the keepers I still have to rip. Here is the list:
 - **Your catalog helps.** The same CD often has several releases. With `cd_collection.csv` in the same folder, the script uses the Catalog # and Barcode columns to pick the one you own.
 - **Already ripped?** It skips a CD you've done before. Add `--force` to rip it again.
 - **Not found online?** The CD is still ripped, but without names.
-- **Your drive's offset.** Every CD drive starts reading slightly early or late. The script knows my LG GP65NS78 (offset `6`) and uses `0` for any other drive, which still works. To set yours, run `cat /sys/block/sr0/device/model`, look the model up in the [AccurateRip drive list](http://www.accuraterip.com/driveoffsets.htm), and add the number, for example `--offset 6`.
+- **Your drive's offset.** Every CD drive starts reading slightly early or late. The script knows my [LG GP65NS78](https://www.amazon.com/dp/B0GL1M9C4B?th=1) (offset `6`) and uses `0` for any other drive, which still works. To set yours, run `cat /sys/block/sr0/device/model`, look the model up in the [AccurateRip drive list](http://www.accuraterip.com/driveoffsets.htm), and add the number, for example `--offset 6`.
 - **Prefer Python?** [rip_cd.py](rip_cd.py) does the same job.
 
 <details>
