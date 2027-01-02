@@ -138,6 +138,17 @@ sudo apt install cyanrip flac curl jq eject
 curl -O https://raw.githubusercontent.com/kurtwp/claude-videos/main/cd-catalog-and-rip/rip_cd.sh
 ```
 
+**Connected over SSH? Use tmux**
+
+If you're SSH'd into another machine, run tmux on that remote machine so your work survives a dropped connection:
+
+```bash
+tmux new -s main        # start a session
+tmux attach -t main     # get back to it after reconnecting
+```
+
+Start the session before you rip. If the server says it can't find `tmux`, run `sudo apt install tmux`.
+
 **3. Put a CD in and run it**
 
 Change `/mnt/nas/music` to your own music folder.
