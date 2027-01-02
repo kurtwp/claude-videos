@@ -147,6 +147,8 @@ tmux new -s main        # start a session
 tmux attach -t main     # get back to it after reconnecting
 ```
 
+Here the session is called `main`, but the name can be anything. For example, use `cdsession` instead of `main`. Just use the same name in both commands.
+
 Start the session before you rip. If the server says it can't find `tmux`, run `sudo apt install tmux`.
 
 **3. Put a CD in and run it**
